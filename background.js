@@ -23,7 +23,7 @@ async function fetchAssetAsDataUrl(url) {
     const timer = setTimeout(() => controller.abort(), 12000);
     const response = await fetch(url, {
       signal: controller.signal,
-      credentials: "omit",
+      credentials: "include",
       cache: "force-cache",
     });
     clearTimeout(timer);
@@ -57,7 +57,7 @@ async function fetchAssetAsText(url) {
     const timer = setTimeout(() => controller.abort(), 12000);
     const response = await fetch(url, {
       signal: controller.signal,
-      credentials: "omit",
+      credentials: "include",
       cache: "force-cache",
     });
     clearTimeout(timer);
