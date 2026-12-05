@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آفلاین‌یار</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1z"></path>
+            <path d="M9 8h6"></path>
+            <path d="M9 11.5h4"></path>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>آفلاین‌یار</h1>
+          <span class="brand-sub">بایگانی مطالعه آفلاین</span>
+        </div>
+      </div>
+      <button id="openLibraryBtn" class="library-pill" type="button" title="باز کردن کتابخانه">
+        <span>کتابخانه</span>
+        <span id="savedCountBadge" class="count-badge">۰</span>
+      </button>
+    </header>
+
+    <main class="content">
+      <section class="page-card" aria-label="صفحه فعلی">
+        <div class="page-card-head">
+          <span class="eyebrow">صفحه جاری</span>
+          <span class="offline-chip">ذخیره خودکفا</span>
+        </div>
+        <div class="page-meta">
+          <div id="tabFaviconWrap" class="favicon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3.6 9h16.8"></path>
+              <path d="M3.6 15h16.8"></path>
+              <path d="M12 3a13.5 13.5 0 0 0 0 18"></path>
+              <path d="M12 3a13.5 13.5 0 0 1 0 18"></path>
+            </svg>
+          </div>
+          <div class="page-text">
+            <h2 id="tabTitle" class="page-title">در حال خواندن اطلاعات صفحه...</h2>
+            <p id="tabDomain" class="page-domain" dir="ltr">—</p>
+          </div>
+        </div>
+      </section>
+
+      <button id="saveBtn" class="save-button" type="button">
+        <span class="save-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v11"></path>
+            <path d="M7.5 10.5L12 15l4.5-4.5"></path>
+            <path d="M5 19h14"></path>
+          </svg>
+        </span>
+        <span id="saveBtnLabel">ذخیره کامل برای مطالعه آفلاین</span>
+      </button>
+
+      <div id="statusBanner" class="status-banner" hidden></div>
+
+      <section class="recent-section" aria-label="آخرین ذخیره‌ها">
+        <div class="section-head">
+          <h3>آخرین ذخیره‌ها</h3>
+          <span id="totalStorageText" class="storage-label">۰ کیلوبایت</span>
+        </div>
+        <ul id="recentList" class="recent-list"></ul>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

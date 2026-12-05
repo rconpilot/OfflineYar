@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "آفلاین‌یار — OfflineYar",
+  "short_name": "آفلاین‌یار",
+  "version": "1.0.0",
+  "description": "ذخیره‌کننده آفلاین صفحات وب در قالب یک اسنپ‌شات واحد و خودکفا با تصاویر و استایل‌های کامل",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "آفلاین‌یار — ذخیره آفلاین صفحه",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "viewer.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

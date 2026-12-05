@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نمایشگر آفلاین‌یار</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header id="readerBar" class="reader-bar">
+    <div class="bar-right">
+      <a id="backLibraryLink" class="bar-btn" href="library.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="M13 6l6 6-6 6"></path>
+        </svg>
+        <span>کتابخانه</span>
+      </a>
+      <div class="page-summary">
+        <strong id="viewerTitle">در حال بارگذاری...</strong>
+        <span id="viewerMeta"></span>
+      </div>
+    </div>
+
+    <div class="bar-left">
+      <button id="downloadHtmlBtn" class="bar-btn" type="button" title="دانلود فایل HTML">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4v11"></path>
+          <path d="M7.5 10.5L12 15l4.5-4.5"></path>
+          <path d="M5 19h14"></path>
+        </svg>
+        <span>دانلود HTML</span>
+      </button>
+      <a id="originalLink" class="bar-btn" href="#" target="_blank" rel="noopener noreferrer">
+        <span>نشانی اصلی</span>
+      </a>
+      <button id="toggleBarBtn" class="bar-icon-btn" type="button" title="پنهان کردن نوار بالا" aria-label="پنهان کردن نوار بالا">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 15l-6-6-6 6"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <button id="restoreBarBtn" class="restore-bar-btn" type="button" hidden>نمایش نوار آفلاین‌یار</button>
+
+  <main class="frame-stage">
+    <iframe
+      id="snapshotFrame"
+      class="snapshot-frame"
+      sandbox="allow-popups allow-popups-to-escape-sandbox"
+      title="محتوای ذخیره‌شده صفحه"
+    ></iframe>
+    <div id="errorView" class="error-view" hidden>
+      <h2>صفحه مورد نظر یافت نشد</h2>
+      <p>ممکن است این ورودی از کتابخانه حذف شده باشد.</p>
+      <a class="bar-btn primary" href="library.html">بازگشت به کتابخانه</a>
+    </div>
+  </main>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
