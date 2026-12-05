@@ -190,11 +190,30 @@
     const clonedImages = Array.from(clone.querySelectorAll("img"));
     await runWithConcurrency(clonedImages, 8, async (imgEl, idx) => {
       const liveImg = liveImages[idx];
-      const rawSrc =
-        (liveImg && (liveImg.currentSrc || liveImg.src)) ||
-        imgEl.getAttribute("src") ||
-        imgEl.getAttribute("data-src") ||
-        imgEl.getAttribute("data-lazy-src");
+      let rawSrc = null;
+      if (liveImg) {
+        const lazySrc =
+          liveImg.getAttribute("data-src") ||
+          liveImg.getAttribute("data-lazy-src") ||
+          liveImg.getAttribute("data-original") ||
+          liveImg.getAttribute("data-lazy");
+        const current = liveImg.currentSrc || liveImg.src || "";
+        if (
+          lazySrc &&
+          (!current || current.startsWith("data:") || !liveImg.complete || liveImg.naturalWidth === 0)
+        ) {
+          rawSrc = lazySrc;
+        } else {
+          rawSrc = current || lazySrc;
+        }
+      }
+      if (!rawSrc) {
+        rawSrc =
+          imgEl.getAttribute("src") ||
+          imgEl.getAttribute("data-src") ||
+          imgEl.getAttribute("data-lazy-src") ||
+          imgEl.getAttribute("data-original");
+      }
       const absSrc = resolveUrl(rawSrc, pageUrl);
       imgEl.removeAttribute("srcset");
       imgEl.removeAttribute("sizes");
@@ -264,6 +283,36 @@
       if (styleEl.textContent && styleEl.textContent.includes("url(")) {
         styleEl.textContent = await inlineCssUrls(styleEl.textContent, pageUrl);
       }
+    });
+
+    const clonedVideos = Array.from(clone.querySelectorAll("video"));
+    await runWithConcurrency(clonedVideos, 4, async (videoEl) => {
+      const poster = videoEl.getAttribute("poster");
+      if (poster) {
+        const absPoster = resolveUrl(poster, pageUrl);
+        if (absPoster && !absPoster.startsWith("data:")) {
+          const posterData = await fetchDataUrl(absPoster);
+          if (posterData) {
+            videoEl.setAttribute("poster", posterData);
+          }
+        }
+      }
+      const videoSrc = videoEl.getAttribute("src");
+      if (videoSrc) {
+        const absVideoSrc = resolveUrl(videoSrc, pageUrl);
+        if (absVideoSrc) {
+          videoEl.setAttribute("src", absVideoSrc);
+        }
+      }
+      videoEl.querySelectorAll("source").forEach((sourceEl) => {
+        const sourceSrc = sourceEl.getAttribute("src");
+        if (sourceSrc) {
+          const absSourceSrc = resolveUrl(sourceSrc, pageUrl);
+          if (absSourceSrc) {
+            sourceEl.setAttribute("src", absSourceSrc);
+          }
+        }
+      });
     });
 
     const svgImages = Array.from(clone.querySelectorAll("image"));
